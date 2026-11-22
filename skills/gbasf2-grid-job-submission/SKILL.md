@@ -10,6 +10,7 @@ metadata:
 
 适用于 `gbasf2 steering.py -i <collection>` 这类用户分析作业（Data/MC ntuple）。
 不适用于 `b2dp-*` MCrd 生产链；后者见 `mcrd-grid-submission`。
+本地 LSF（bsub）MC sim+rec 生产见 `mc-local-simrec-production`。
 
 核心原则：**先 pilot，再放量；Waiting 不处理；Failed 只 reschedule；不自行提交新项目；不要整批 kill 未失败作业。**
 
@@ -29,8 +30,10 @@ metadata:
 
 ```bash
 source /cvmfs/belle.cern.ch/tools/b2setup <release>
-source /cvmfs/belle.kek.jp/grid/gbasf2/pro/bashrc
+source /cvmfs/belle.kek.jp/grid/gbasf2/pro/bashrc -g belle
 ```
+
+DIRAC group 用你所在的分析组（例如 `belle`），提交前用 `gb2_proxy_info` 确认。
 
 先检查代理：
 
@@ -59,8 +62,17 @@ gb2_proxy_init -g belle -v 24:00
    - 生产数据通常绑定固定 DB snapshot（例如 `DB00001234`），不是当前中央 GT。
    - 当前中央 GT 可能已经重命名 trigger bit；不要用当前 GT 的名字推断生产 ntuple 的分支名。
    - 必须用 pilot 输出确认目标分支确实存在且非 NaN。
-3. **项目名**：gbasf2 项目名最长 **32 字符**。
-4. **输入**：collection 路径或 `--input_dslist` 文件；先用 `gb2_ds_list -s all` 确认文件可见。
+3. **项目名**：gbasf2 项目名最长 **32 字符**，且必须以日期开头：
+   `<YYMMDD>_<analysis>_<sample>[_<stage>]`。
+   例：`<YYMMDD>_<analysis>_gg_full`、`<YYMMDD>_<analysis>_run1`、`<YYMMDD>_<analysis>_rel9_p10`。
+   日期用提交当天，便于按时间排序和追溯。
+4. **输入**：优先用 `-i <collection>`。collection 由 DIRAC 服务端解析，
+   比 `--input_dslist` 快得多：实测 12,746 文件约 7 分钟提交完，
+   而 1,805 文件的 dslist 要约 12 分钟。
+   只有以下情况才用 `--input_dslist`：1% 抽样、排除已处理文件、必须按文件数分块。
+   **不要使用 `-n` / `--input_nfiles` / `--input_grouping`**：gbasf2 默认
+   `input_nfiles = 1`，即一个输入文件一个作业，这是常用的约定。
+   样本大时用多个分块项目或 collection 通配符解决，不要靠加大每个作业的文件数。
 5. **输出 SE**：gbasf2 **没有 failover SE**；输出 SE 不可写会直接让作业以 254 失败。
 6. **磁盘/配额**：确认输出 dataset 路径和配额。
 7. **steering 的 alias**：从 `select_ee_gg_mumu.py` 派生的 steering 必须原样保留 `acolinearity`、`sumThetaCms`、`deltaPhiCms`、`deltaSumThetaCms`、`ECms`、`deg_clusterTheta` 的 `variables.addAlias(...)` 定义；这些**不是** basf2 内置变量，漏掉会让全部作业在 `VariablesToNtuple` 处 FATAL（见 §7.1）。
@@ -83,7 +95,6 @@ gbasf2 steering.py \
   -p <pilot-project> \
   -s <release> \
   --input_dslist pilot_inputs.txt \
-  -n 1 \
   --cputime 180 \
   --noscout --force
 ```
@@ -216,13 +227,19 @@ gbasf2 steering.py \
 
 - 成功 pilot 后才用 `--noscout`；否则保留 scout。
 - `--force` 用于非交互提交。
+- **不要使用 `-n`**；gbasf2 默认一个输入文件一个作业。样本大时拆成多个分块项目。
 - **不要**因为一部分作业失败就 kill 整个项目；先看 Done/Failed/Waiting 分布。
 - 大项目提交后，等所有 job 注册完成再判断状态；`Received` 不计入 `gb2_job_status` 的 summary。
 
-### 6.1 输入范围与 `-n` 的语义
+### 6.1 输入范围与作业粒度
 
-- `-n N` 是**每个作业的文件数**，不是总文件数上限。`-i <collection> -n 20` 仍然会处理整个 collection。
-- 要限制总输入，用路径通配符或显式列表：
+- **优先 `-i <collection>`**；由 DIRAC 服务端解析，提交速度比 `--input_dslist`
+  快一个量级。`--input_dslist` 只用于抽样、去重和必须按文件数分块的场景。
+- **不使用 `-n` / `--input_nfiles` / `--input_grouping`**。gbasf2 默认
+  `input_nfiles = 1`，即一个输入文件一个作业。
+- 需要控制单个项目规模时，拆成多个项目，而不是加大每个作业的文件数。
+- 分块项目命名沿用日期前缀，例如 `<YYMMDD>_<analysis>_rel9_c00` 到 `c19`。
+- `-i <collection>` 会处理整个 collection；要限制总输入，用路径通配符或显式列表：
 
   ```bash
   -i "/belle/.../mdst/sub00/mdst_0000*.root"        # 99 个文件

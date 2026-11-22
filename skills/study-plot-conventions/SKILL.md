@@ -36,7 +36,7 @@ description: study 部分绘图约定：sideband 首图扣除信号区 data，�
 - 当前分析参考目录（仅作为示例，不写死到通用规则）：
 
   ```text
-  $HOME/Bmeson/run/belle2/plot/h1101/newIncMC/
+  $HOME/<analysis>/run/belle2/plot/h1101/newIncMC/
   ```
 
 - 不要只展示单一 MC 点图或单个成分。

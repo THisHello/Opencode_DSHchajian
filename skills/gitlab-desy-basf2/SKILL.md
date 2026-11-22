@@ -10,7 +10,7 @@ metadata:
 
 ## 认证凭据(私有仓库,必须带 token)
 
-- token 优先从环境变量 `GITLAB_DESY_TOKEN` 读取;未设置时从 `<token-file>` 读取(该文件权限应为 600,仅本人可读);若两者都没有则报错,不要硬编码 token。
+- token 优先从环境变量 `GITLAB_DESY_TOKEN` 读取;未设置时从 `<token-file>` 读取(该文件权限应为 600,仅本人可读);若两者都没有,直接报错。
 - 请求头:`PRIVATE-TOKEN: <token>`(`Authorization: Bearer <token>` 也行)。
 - 安全:token 是敏感凭据,不要外泄;若泄露立即到 `https://gitlab.desy.de/-/user_settings/access_tokens` 撤销。
 - 坑:不带 token 请求会返回 HTTP 200 的 GitLab Sign in 页面,**不要误判为仓库公开**。

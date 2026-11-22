@@ -93,7 +93,7 @@ root -l -b -q 'your_macro.C("arg1")'
 
 ```bash
 cd /path/to/analysis
-$HOME/Bmeson/Note/skills/run_root.sh -l -q -b your_macro.C
+$HOME/<analysis>/Note/skills/run_root.sh -l -q -b your_macro.C
 ```
 
 wrapper 内容：在同一个 shell 里 `source` b2setup，确认 `root` 可用后再 `exec root "$@"`；失败时把原因写到 stderr。也可以临时自建：

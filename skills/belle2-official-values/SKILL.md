@@ -121,8 +121,8 @@ Slow Pion Efficiency Correction:
 当前分析已经下载的官方 slow-pion CSV：
 
 ```text
-$HOME/Bmeson/run/Systematic/B2_tracking_2026/tables/slowpi_results_Run1.csv
-$HOME/Bmeson/run/Systematic/B2_tracking_2026/tables/slowpi_results_Run2.csv
+$HOME/<analysis>/run/Systematic/B2_tracking_2026/tables/slowpi_results_Run1.csv
+$HOME/<analysis>/run/Systematic/B2_tracking_2026/tables/slowpi_results_Run2.csv
 ```
 
 ### K_S0 / KShort
