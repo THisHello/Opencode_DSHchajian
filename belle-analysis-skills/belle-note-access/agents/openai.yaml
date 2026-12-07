@@ -1,0 +1,4 @@
+interface:
+  display_name: "Belle / Belle II Note 归档"
+  short_description: "从 Belle 成员归档和 Belle II PubDB 查找原始 Note"
+  default_prompt: "用 $belle-note-access 从官方归档定位分析 Note，核对文档编号、版本和原始来源。"
