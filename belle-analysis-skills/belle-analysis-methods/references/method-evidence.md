@@ -8,4 +8,4 @@
 
 **两个子质量、排他性与总质量。** Belle $\gamma\gamma\to\eta\eta$ 的图 2–4 示范二维子质量边带和系统横动量对不同背景的约束。侧带传递要考虑区域面积、局部背景形状及信号泄漏。Belle $\gamma\gamma\to VV$ 在每个 $VV$ 质量区间拟合系统横动量矢量和的模，并用子质量侧带检验组合成分。不同道可采用不同的配对和背景估计。[Belle ηη，§III–IV](https://arxiv.org/pdf/1007.3779#page=7) · [Belle VV，第 3 页与图 1](https://arxiv.org/pdf/1202.5632#page=3)
 
-**输出可恢复性的反例。** 两轨同一定义的 PID 最小值，在缺测处理与阈值精度一致时可重放共同门；改用逐侧门或另一 PID 定义需要相应的逐轨量，允许换赢家还要能还原备选和排序。`VariablesToNtuple` 的候选号是当前列表位置，不能充当跨处理版本的稳定身份。其他拓扑和工作点按各自同输入回放证据界定。[列表序号实现](/cvmfs/belle.cern.ch/el9/releases/release-09-00-14/analysis/modules/VariablesToNtuple/src/VariablesToNtupleModule.cc)
+**输出可恢复性的反例。** 两轨同一定义的 PID 最小值，在缺测处理与阈值精度一致时可重放共同门；改用逐侧筛选或另一 PID 定义需要相应的逐轨量，允许重新选优还要能还原备选和排序。`VariablesToNtuple` 的候选号是当前列表位置，不能充当跨处理版本的稳定身份。其他拓扑和工作点按各自同输入回放证据界定。[列表序号实现](/cvmfs/belle.cern.ch/el9/releases/release-09-00-14/analysis/modules/VariablesToNtuple/src/VariablesToNtupleModule.cc)
